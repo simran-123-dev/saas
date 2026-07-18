@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f0fdfa;
+  --color-primary-100: #ccfbf1;
+  --color-primary-200: #99f6e4;
+  --color-primary-300: #5eead4;
+  --color-primary-400: #2dd4bf;
+  --color-primary-500: #14b8a6;
+  --color-primary-600: #0d9488;
+  --color-primary-700: #0f766e;
+  --color-primary-800: #115e59;
+  --color-primary-900: #134e4a;
+  --color-dark-100: #f8fafc;
+  --color-dark-200: #ffffff;
+  --color-dark-300: #e2e8f0;
+  --font-sans: Inter, sans-serif;
+}
+
+@keyframes sectionUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(18px, -24px, 0) scale(1.08);
+  }
+}
+
+@keyframes loadingBar {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@layer base {
+  html {
+    background: #fbfaf7;
+  }
+
+  body {
+    @apply min-h-screen text-slate-800 antialiased;
+    background:
+      radial-gradient(circle at top left, rgba(204, 251, 241, 0.55), transparent 30rem),
+      radial-gradient(circle at top right, rgba(254, 240, 138, 0.35), transparent 26rem),
+      linear-gradient(180deg, #fffefa 0%, #f8fafc 46%, #ffffff 100%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-slate-900 tracking-normal;
+  }
+
+  a {
+    @apply transition-colors;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-primary-600 text-white px-6 py-2.5 rounded-md font-semibold hover:bg-primary-700 transition-all duration-200 shadow-sm shadow-primary-600/20 hover:shadow-md hover:shadow-primary-600/20;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center justify-center border border-primary-200 bg-white text-primary-700 px-6 py-2.5 rounded-md font-semibold hover:bg-primary-50 hover:border-primary-300 transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-white/95 rounded-lg border border-slate-200/80 shadow-sm hover:shadow-md transition-all duration-300 p-6;
+  }
+  
+  .input-field {
+    @apply w-full px-4 py-3 rounded-md border border-slate-200 bg-white text-slate-900 placeholder:text-slate-400 focus:ring-4 focus:ring-primary-100 focus:border-primary-400 outline-none transition-all duration-200;
+  }
+  
+  .glass {
+    @apply bg-white/70 backdrop-blur-lg border border-white/80 shadow-sm;
+  }
+}
